@@ -200,30 +200,52 @@ nvim/
 ## 🚀 Quick Start & Installation
 
 ### 1. Prerequisites
-- **Neovim** (v0.11.0 or newer recommended):
-  - **Windows**: `winget install Neovim.Neovim`
-  - **macOS**: `brew install neovim`
-  - **Linux**: Install via your distribution's package manager or download the official AppImage.
-- **Git**
+- **Neovim** (v0.11.0 or newer recommended)
+- **Git** & **curl** / **unzip** / **tar**
+- **Node.js & npm** *(required by Mason to install `ts_ls`, `prettier`, `cssls`, `html`, and `tailwindcss`)*
+- **ripgrep (`rg`)** & **fd** *(recommended for fast file and text search with `snacks.nvim`)*
+- **C compiler** (`clang`, `gcc`, or Xcode Command Line Tools) *(for Treesitter parsers)*
 - A **Nerd Font** (e.g. *JetBrains Mono Nerd Font*) enabled in your terminal for icons.
+
+#### Install prerequisites by OS:
+- **macOS (with Homebrew — recommended)**:
+  ```bash
+  brew install neovim node ripgrep fd
+  ```
+- **macOS (without Homebrew)**:
+  Install the official `nvim-macos` and `node` archives into `~/.local` and add `~/.local/bin` to your `PATH` (in `~/.zshrc`):
+  ```bash
+  export PATH="$HOME/.local/bin:$PATH"
+  ```
+- **Windows**:
+  ```powershell
+  winget install Neovim.Neovim OpenJS.NodeJS.LTS BurntSushi.ripgrep.MSVC sharkdp.fd
+  ```
+- **Linux**: Install `neovim`, `git`, `nodejs`, `npm`, `ripgrep`, `fd-find`, and `unzip` via your distribution's package manager.
 
 ### 2. Clone the Repository
 
 #### Windows (PowerShell):
 ```powershell
-git clone https://github.com/d3bugProject/neovim2026config.git $env:LOCALAPPDATA\nvim
+git clone https://github.com/d3bugProject/config-neovim-light.git $env:LOCALAPPDATA\nvim
 ```
 
 #### macOS / Linux:
 ```bash
-git clone https://github.com/d3bugProject/neovim2026config.git ~/.config/nvim
+git clone https://github.com/d3bugProject/config-neovim-light.git ~/.config/nvim
 ```
 
-### 3. Launch Neovim
+### 3. Launch Neovim & Mason Setup
 ```bash
 nvim
 ```
-*`lazy.nvim` will automatically bootstrap and install all plugins, formatters (Prettier, Stylua), and LSP servers (TypeScript, Tailwind, HTML, CSS, Lua).*
+*`lazy.nvim` will automatically bootstrap and install all plugins, formatters (`prettier`, `stylua`), and LSP servers (`ts_ls`, `tailwindcss`, `html`, `cssls`, `lua_ls`).*
+
+If any Mason package fails to install on first launch (for example if `node`/`npm` was missing), install them manually inside Neovim:
+```vim
+:MasonInstall typescript-language-server prettier css-lsp html-lsp tailwindcss-language-server
+```
+*(If a stale lockfile error occurs, add `--force`, e.g. `:MasonInstall --force prettier`.)*
 
 ### 4. Authenticate GitHub Copilot
 To enable Copilot ghost-text, run this one-time command inside Neovim:
